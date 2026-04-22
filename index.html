@@ -1,0 +1,1167 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Imagine & Vous — Instagram</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --marron: #5C3D1E;
+  --bois: #8B6340;
+  --caramel: #C9A882;
+  --lin: #F5EDE0;
+  --sable: #E8D5BC;
+  --rose: #D4B8C7;
+  --gris: #666;
+  --blanc: #fff;
+  --bg: #FAF7F2;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Jost', sans-serif;
+  background: #F0EBE3;
+  color: var(--marron);
+  min-height: 100vh;
+}
+
+.app {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 32px 20px;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.header h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 36px;
+  font-weight: 300;
+  letter-spacing: 4px;
+  color: var(--marron);
+}
+
+.header p {
+  font-size: 12px;
+  letter-spacing: 3px;
+  color: var(--caramel);
+  margin-top: 6px;
+  text-transform: uppercase;
+}
+
+.tabs {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 40px;
+}
+
+.tab {
+  padding: 10px 28px;
+  border: 1px solid var(--caramel);
+  background: transparent;
+  color: var(--bois);
+  font-family: 'Jost', sans-serif;
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.tab.active, .tab:hover {
+  background: var(--caramel);
+  color: var(--blanc);
+}
+
+.section { display: none; }
+.section.active { display: block; }
+
+/* ===== POSTS ===== */
+.posts-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 32px;
+}
+
+.post-card {
+  background: var(--blanc);
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: 0 2px 20px rgba(92,61,30,0.08);
+}
+
+.post-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-bottom: 0.5px solid var(--lin);
+}
+
+.avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--caramel), var(--rose));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 14px;
+  color: var(--blanc);
+  flex-shrink: 0;
+}
+
+.post-account {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--marron);
+  letter-spacing: 0.5px;
+}
+
+.post-location {
+  font-size: 10px;
+  color: var(--caramel);
+}
+
+.post-image {
+  width: 100%;
+  aspect-ratio: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 28px;
+  position: relative;
+  overflow: hidden;
+}
+
+.post-image.p1 { background: var(--lin); }
+.post-image.p2 { background: var(--sable); }
+.post-image.p3 { background: #EDE4F0; }
+.post-image.p4 { background: var(--marron); }
+.post-image.p5 { background: var(--rose); }
+.post-image.p6 { background: var(--lin); }
+
+.post-deco {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.12;
+}
+
+.quote-post {
+  text-align: center;
+  z-index: 1;
+}
+
+.quote-mark {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 72px;
+  line-height: 0.6;
+  color: var(--caramel);
+  margin-bottom: 16px;
+  display: block;
+}
+
+.quote-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px;
+  font-weight: 300;
+  font-style: italic;
+  line-height: 1.5;
+  color: var(--marron);
+  margin-bottom: 16px;
+}
+
+.quote-text.white { color: var(--blanc); }
+.quote-mark.white { color: rgba(255,255,255,0.4); }
+
+.quote-line {
+  width: 40px;
+  height: 1px;
+  background: var(--caramel);
+  margin: 0 auto 12px;
+}
+
+.quote-line.white { background: rgba(255,255,255,0.4); }
+
+.quote-sub {
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: var(--bois);
+  text-transform: uppercase;
+}
+
+.quote-sub.white { color: rgba(255,255,255,0.7); }
+
+.tip-post {
+  z-index: 1;
+  width: 100%;
+}
+
+.tip-number {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 64px;
+  font-weight: 300;
+  color: var(--caramel);
+  line-height: 1;
+  margin-bottom: 8px;
+}
+
+.tip-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 20px;
+  font-weight: 500;
+  color: var(--marron);
+  margin-bottom: 12px;
+  line-height: 1.3;
+}
+
+.tip-body {
+  font-size: 12px;
+  color: var(--bois);
+  line-height: 1.7;
+}
+
+.stat-post {
+  z-index: 1;
+  text-align: center;
+}
+
+.stat-big {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 72px;
+  font-weight: 300;
+  color: var(--caramel);
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
+.stat-label {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 16px;
+  font-style: italic;
+  color: var(--bois);
+  line-height: 1.4;
+  margin-bottom: 16px;
+}
+
+.stat-line { width: 40px; height: 1px; background: var(--caramel); margin: 0 auto 12px; }
+
+.brand-tag {
+  font-size: 9px;
+  letter-spacing: 3px;
+  color: var(--caramel);
+  text-transform: uppercase;
+}
+
+.temoignage-post {
+  z-index: 1;
+  text-align: center;
+}
+
+.temoignage-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 17px;
+  font-style: italic;
+  color: var(--blanc);
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+.temoignage-author {
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: rgba(255,255,255,0.6);
+  text-transform: uppercase;
+}
+
+.conseil-post {
+  z-index: 1;
+  width: 100%;
+}
+
+.conseil-badge {
+  display: inline-block;
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  background: var(--caramel);
+  color: var(--blanc);
+  padding: 4px 12px;
+  margin-bottom: 14px;
+}
+
+.conseil-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 21px;
+  font-weight: 500;
+  color: var(--marron);
+  margin-bottom: 14px;
+  line-height: 1.3;
+}
+
+.conseil-items { display: flex; flex-direction: column; gap: 8px; }
+
+.conseil-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 11px;
+  color: var(--bois);
+  line-height: 1.5;
+}
+
+.conseil-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--caramel);
+  flex-shrink: 0;
+  margin-top: 4px;
+}
+
+.post-actions {
+  padding: 10px 14px 4px;
+  display: flex;
+  gap: 14px;
+}
+
+.action-icon {
+  font-size: 20px;
+  cursor: pointer;
+  opacity: 0.7;
+  transition: opacity 0.2s;
+}
+
+.action-icon:hover { opacity: 1; }
+
+.post-footer {
+  padding: 4px 14px 14px;
+}
+
+.post-likes {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--marron);
+  margin-bottom: 4px;
+}
+
+.post-caption {
+  font-size: 11px;
+  color: var(--gris);
+  line-height: 1.6;
+}
+
+.post-caption strong {
+  color: var(--marron);
+  font-weight: 500;
+}
+
+.post-hashtags {
+  font-size: 10px;
+  color: var(--caramel);
+  margin-top: 4px;
+  line-height: 1.6;
+}
+
+.post-time {
+  font-size: 9px;
+  color: #bbb;
+  margin-top: 6px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* ===== STORIES ===== */
+.stories-row {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  padding: 8px 4px 16px;
+  margin-bottom: 32px;
+}
+
+.story-bubble {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.story-ring {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--caramel), var(--rose));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px;
+}
+
+.story-ring.seen {
+  background: linear-gradient(135deg, #ddd, #bbb);
+}
+
+.story-inner {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: var(--lin);
+  border: 2px solid var(--blanc);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 20px;
+  color: var(--marron);
+}
+
+.story-label {
+  font-size: 10px;
+  color: var(--marron);
+  text-align: center;
+  max-width: 64px;
+}
+
+.stories-section { margin-bottom: 40px; }
+
+.stories-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.story-card {
+  aspect-ratio: 9/16;
+  border-radius: 16px;
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 20px 16px;
+  box-shadow: 0 4px 24px rgba(92,61,30,0.12);
+}
+
+.story-card.s1 { background: var(--lin); }
+.story-card.s2 { background: var(--marron); }
+.story-card.s3 { background: var(--rose); }
+.story-card.s4 { background: var(--sable); }
+.story-card.s5 { background: #2C2420; }
+.story-card.s6 { background: var(--caramel); }
+
+.story-progress {
+  display: flex;
+  gap: 3px;
+  margin-bottom: 8px;
+}
+
+.story-bar {
+  height: 2px;
+  flex: 1;
+  background: rgba(255,255,255,0.3);
+  border-radius: 2px;
+}
+
+.story-bar.done { background: rgba(255,255,255,0.9); }
+
+.story-top-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.story-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.3);
+  border: 1.5px solid rgba(255,255,255,0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 12px;
+  color: var(--blanc);
+  flex-shrink: 0;
+}
+
+.story-avatar.dark { color: var(--marron); border-color: rgba(92,61,30,0.4); background: rgba(92,61,30,0.1); }
+
+.story-name {
+  font-size: 11px;
+  font-weight: 500;
+  color: rgba(255,255,255,0.95);
+  flex: 1;
+}
+
+.story-name.dark { color: var(--marron); }
+
+.story-time-label {
+  font-size: 9px;
+  color: rgba(255,255,255,0.6);
+}
+
+.story-time-label.dark { color: var(--caramel); }
+
+.story-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 12px 0;
+}
+
+.story-question {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 26px;
+  font-weight: 300;
+  line-height: 1.3;
+  margin-bottom: 16px;
+}
+
+.story-question.light { color: var(--marron); }
+.story-question.white { color: var(--blanc); }
+.story-question.dark-marron { color: #2C1A0A; }
+
+.story-sub {
+  font-size: 11px;
+  line-height: 1.6;
+  letter-spacing: 0.3px;
+}
+
+.story-sub.muted { color: var(--bois); }
+.story-sub.white { color: rgba(255,255,255,0.75); }
+.story-sub.dark-muted { color: rgba(44,26,10,0.6); }
+
+.story-cta {
+  display: inline-block;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 8px 18px;
+  border: 1px solid;
+  text-align: center;
+  margin-top: 14px;
+  cursor: pointer;
+}
+
+.story-cta.light { border-color: var(--caramel); color: var(--bois); }
+.story-cta.white { border-color: rgba(255,255,255,0.5); color: var(--blanc); }
+.story-cta.dark { border-color: rgba(44,26,10,0.4); color: #2C1A0A; }
+
+.story-tag {
+  display: inline-block;
+  background: rgba(255,255,255,0.2);
+  backdrop-filter: blur(8px);
+  font-size: 10px;
+  padding: 4px 12px;
+  border-radius: 20px;
+  color: var(--blanc);
+  margin-bottom: 10px;
+  letter-spacing: 1px;
+}
+
+.story-tag.dark { background: rgba(92,61,30,0.12); color: var(--bois); }
+
+.story-big-stat {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 64px;
+  font-weight: 300;
+  line-height: 1;
+  color: var(--blanc);
+  margin-bottom: 6px;
+}
+
+.story-big-stat.marron { color: var(--marron); }
+.story-big-stat.dark-text { color: #2C1A0A; }
+
+.story-poll {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.poll-option {
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 12px;
+  text-align: center;
+  cursor: pointer;
+}
+
+.poll-option.a { background: rgba(255,255,255,0.25); color: var(--blanc); border: 1px solid rgba(255,255,255,0.3); }
+.poll-option.b { background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.8); border: 1px solid rgba(255,255,255,0.2); }
+
+.story-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.story-reply {
+  font-size: 10px;
+  padding: 8px 16px;
+  border: 1px solid rgba(255,255,255,0.4);
+  border-radius: 20px;
+  color: rgba(255,255,255,0.8);
+  flex: 1;
+  margin-right: 8px;
+  background: transparent;
+}
+
+.story-reply.dark-border { border-color: rgba(92,61,30,0.3); color: var(--bois); }
+
+.story-send { font-size: 18px; cursor: pointer; }
+
+.section-label {
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: var(--caramel);
+  text-transform: uppercase;
+  margin-bottom: 20px;
+  padding-bottom: 10px;
+  border-bottom: 0.5px solid var(--sable);
+}
+
+.caption-box {
+  background: var(--blanc);
+  border-radius: 8px;
+  padding: 20px;
+  margin-top: 12px;
+  border: 0.5px solid var(--sable);
+}
+
+.caption-box h4 {
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: var(--caramel);
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.caption-text {
+  font-size: 12px;
+  color: var(--gris);
+  line-height: 1.8;
+  white-space: pre-line;
+}
+
+.caption-text .hashtag { color: var(--caramel); }
+.caption-text .emoji { }
+
+@media (max-width: 700px) {
+  .posts-grid { grid-template-columns: 1fr; }
+  .stories-grid { grid-template-columns: repeat(2, 1fr); }
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <div class="header">
+    <h1>IMAGINE & VOUS</h1>
+    <p>Exemples de contenus Instagram</p>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="showSection('posts')">Posts</button>
+    <button class="tab" onclick="showSection('stories')">Stories</button>
+    <button class="tab" onclick="showSection('captions')">Légendes</button>
+  </div>
+
+  <!-- ===== POSTS ===== -->
+  <div class="section active" id="posts">
+    <div class="posts-grid">
+
+      <!-- POST 1 : Citation inspirante -->
+      <div class="post-card">
+        <div class="post-header">
+          <div class="avatar">I</div>
+          <div>
+            <div class="post-account">imagine_et_vous</div>
+            <div class="post-location">Montpon-Ménestérol, Dordogne</div>
+          </div>
+          <span style="margin-left:auto;font-size:18px;color:#999;">···</span>
+        </div>
+        <div class="post-image p1">
+          <div class="post-deco" style="width:200px;height:200px;background:var(--caramel);top:-60px;right:-60px;"></div>
+          <div class="post-deco" style="width:120px;height:120px;background:var(--rose);bottom:-30px;left:-30px;"></div>
+          <div class="quote-post">
+            <span class="quote-mark">"</span>
+            <div class="quote-text">Vous arrivez avec vos doutes.<br>Vous repartez avec vos clés.</div>
+            <div class="quote-line"></div>
+            <div class="quote-sub">Imagine & Vous</div>
+          </div>
+        </div>
+        <div class="post-actions">
+          <span class="action-icon">♡</span>
+          <span class="action-icon">💬</span>
+          <span class="action-icon">✈</span>
+          <span class="action-icon" style="margin-left:auto;">🔖</span>
+        </div>
+        <div class="post-footer">
+          <div class="post-likes">243 j'aime</div>
+          <div class="post-caption"><strong>imagine_et_vous</strong> Parce que vous avez déjà tout en vous. Mon rôle, c'est juste de vous aider à le voir. ✨</div>
+          <div class="post-hashtags">#imaginetvous #confianceensoi #conseilimage #dordogne #bienetre #selflove #authentique</div>
+          <div class="post-time">Il y a 2 heures</div>
+        </div>
+      </div>
+
+      <!-- POST 2 : Conseil pratique -->
+      <div class="post-card">
+        <div class="post-header">
+          <div class="avatar">I</div>
+          <div>
+            <div class="post-account">imagine_et_vous</div>
+            <div class="post-location">Montpon-Ménestérol, Dordogne</div>
+          </div>
+          <span style="margin-left:auto;font-size:18px;color:#999;">···</span>
+        </div>
+        <div class="post-image p2">
+          <div class="post-deco" style="width:180px;height:180px;background:var(--marron);bottom:-50px;right:-50px;"></div>
+          <div class="conseil-post">
+            <div class="conseil-badge">Conseil du jour</div>
+            <div class="conseil-title">3 couleurs qui flattent toujours un teint doux</div>
+            <div class="conseil-items">
+              <div class="conseil-item">
+                <div class="conseil-dot"></div>
+                <span>Le caramel chaud — il réchauffe le regard sans écraser</span>
+              </div>
+              <div class="conseil-item">
+                <div class="conseil-dot"></div>
+                <span>Le vieux rose — il illumine les peaux mates comme claires</span>
+              </div>
+              <div class="conseil-item">
+                <div class="conseil-dot"></div>
+                <span>L'ivoire cassé — une neutralité qui sublime tout visage</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="post-actions">
+          <span class="action-icon">♡</span>
+          <span class="action-icon">💬</span>
+          <span class="action-icon">✈</span>
+          <span class="action-icon" style="margin-left:auto;">🔖</span>
+        </div>
+        <div class="post-footer">
+          <div class="post-likes">187 j'aime</div>
+          <div class="post-caption"><strong>imagine_et_vous</strong> La colorimétrie, c'est pas des règles. C'est une boussole. Sauvegardez ce post pour votre prochaine séance shopping 🛍️</div>
+          <div class="post-hashtags">#colorimetrie #conseilmode #styliste #teint #couleurs #imaginetvous #perigord</div>
+          <div class="post-time">Il y a 1 jour</div>
+        </div>
+      </div>
+
+      <!-- POST 3 : Stat percutante -->
+      <div class="post-card">
+        <div class="post-header">
+          <div class="avatar">I</div>
+          <div>
+            <div class="post-account">imagine_et_vous</div>
+          </div>
+          <span style="margin-left:auto;font-size:18px;color:#999;">···</span>
+        </div>
+        <div class="post-image p3">
+          <div class="post-deco" style="width:250px;height:250px;background:var(--rose);top:-80px;left:-80px;"></div>
+          <div class="stat-post">
+            <div class="stat-big">67%</div>
+            <div class="stat-label">des femmes françaises<br>se sentent complexées<br>par leur corps</div>
+            <div class="stat-line"></div>
+            <div class="brand-tag">Source YouGov 2020 · Imagine & Vous</div>
+          </div>
+        </div>
+        <div class="post-actions">
+          <span class="action-icon">♡</span>
+          <span class="action-icon">💬</span>
+          <span class="action-icon">✈</span>
+          <span class="action-icon" style="margin-left:auto;">🔖</span>
+        </div>
+        <div class="post-footer">
+          <div class="post-likes">312 j'aime</div>
+          <div class="post-caption"><strong>imagine_et_vous</strong> 67%. Ce chiffre me touche profondément. C'est pour ça qu'Imagine & Vous existe — pour créer un espace où l'on se voit autrement. 💛</div>
+          <div class="post-hashtags">#imagedesoi #confianceensoi #bodypositive #femmes #bienavecsoi #imaginetvous</div>
+          <div class="post-time">Il y a 3 jours</div>
+        </div>
+      </div>
+
+      <!-- POST 4 : Témoignage -->
+      <div class="post-card">
+        <div class="post-header">
+          <div class="avatar">I</div>
+          <div>
+            <div class="post-account">imagine_et_vous</div>
+          </div>
+          <span style="margin-left:auto;font-size:18px;color:#999;">···</span>
+        </div>
+        <div class="post-image p4">
+          <div class="post-deco" style="width:300px;height:300px;background:rgba(201,168,130,0.15);top:-80px;right:-80px;"></div>
+          <div class="temoignage-post">
+            <span class="quote-mark white">"</span>
+            <div class="temoignage-text">Je ne savais plus comment me regarder dans un miroir. Louane m'a aidée à me retrouver, pas à me transformer.</div>
+            <div class="temoignage-author">— Sophie, 41 ans · Reconversion pro</div>
+          </div>
+        </div>
+        <div class="post-actions">
+          <span class="action-icon">♡</span>
+          <span class="action-icon">💬</span>
+          <span class="action-icon">✈</span>
+          <span class="action-icon" style="margin-left:auto;">🔖</span>
+        </div>
+        <div class="post-footer">
+          <div class="post-likes">421 j'aime</div>
+          <div class="post-caption"><strong>imagine_et_vous</strong> Ces mots me touchent infiniment. "Se retrouver, pas se transformer" — c'est exactement ça. Merci Sophie 🤍</div>
+          <div class="post-hashtags">#temoignage #transformation #conseilimage #reconversion #confiance #imaginetvous</div>
+          <div class="post-time">Il y a 5 jours</div>
+        </div>
+      </div>
+
+      <!-- POST 5 : Question engageante -->
+      <div class="post-card">
+        <div class="post-header">
+          <div class="avatar">I</div>
+          <div>
+            <div class="post-account">imagine_et_vous</div>
+          </div>
+          <span style="margin-left:auto;font-size:18px;color:#999;">···</span>
+        </div>
+        <div class="post-image p5">
+          <div class="post-deco" style="width:200px;height:200px;background:var(--caramel);top:-50px;left:-50px;"></div>
+          <div class="quote-post">
+            <div class="conseil-badge" style="background:rgba(255,255,255,0.2);color:var(--blanc);margin-bottom:20px;">Question du jour</div>
+            <div class="quote-text white" style="font-size:20px;">C'est quoi la dernière fois où vous vous êtes habillée juste pour vous faire plaisir ?</div>
+            <div class="quote-line white"></div>
+            <div class="quote-sub white">Répondez en commentaire 💬</div>
+          </div>
+        </div>
+        <div class="post-actions">
+          <span class="action-icon">♡</span>
+          <span class="action-icon">💬</span>
+          <span class="action-icon">✈</span>
+          <span class="action-icon" style="margin-left:auto;">🔖</span>
+        </div>
+        <div class="post-footer">
+          <div class="post-likes">156 j'aime · 48 commentaires</div>
+          <div class="post-caption"><strong>imagine_et_vous</strong> Parce que s'habiller pour soi, c'est un acte d'amour propre. Pas un luxe. Dites-moi tout en commentaire 👇</div>
+          <div class="post-hashtags">#styledevie #amourpropre #sexprimé #femmes #quotidien #imaginetvous #dordogne</div>
+          <div class="post-time">Il y a 1 semaine</div>
+        </div>
+      </div>
+
+      <!-- POST 6 : Présentation offre -->
+      <div class="post-card">
+        <div class="post-header">
+          <div class="avatar">I</div>
+          <div>
+            <div class="post-account">imagine_et_vous</div>
+          </div>
+          <span style="margin-left:auto;font-size:18px;color:#999;">···</span>
+        </div>
+        <div class="post-image p6">
+          <div class="post-deco" style="width:160px;height:160px;background:var(--bois);bottom:-40px;right:-40px;opacity:0.08;"></div>
+          <div class="conseil-post">
+            <div class="conseil-badge">L'Éveil — 150€</div>
+            <div class="conseil-title">Votre bilan image<br>en 2 heures</div>
+            <div class="conseil-items">
+              <div class="conseil-item"><div class="conseil-dot"></div><span>Analyse colorimétrie personnalisée</span></div>
+              <div class="conseil-item"><div class="conseil-dot"></div><span>Étude de votre morphologie</span></div>
+              <div class="conseil-item"><div class="conseil-dot"></div><span>Définition de votre style unique</span></div>
+              <div class="conseil-item"><div class="conseil-dot"></div><span>Guide personnalisé à emporter</span></div>
+            </div>
+            <div style="margin-top:16px;font-size:10px;color:var(--caramel);letter-spacing:2px;">DISPONIBLE À DOMICILE · DORDOGNE</div>
+          </div>
+        </div>
+        <div class="post-actions">
+          <span class="action-icon">♡</span>
+          <span class="action-icon">💬</span>
+          <span class="action-icon">✈</span>
+          <span class="action-icon" style="margin-left:auto;">🔖</span>
+        </div>
+        <div class="post-footer">
+          <div class="post-likes">198 j'aime</div>
+          <div class="post-caption"><strong>imagine_et_vous</strong> Votre bilan image, c'est 2h pour vous. Pas pour devenir quelqu'un d'autre — pour mieux vous connaître. Lien en bio pour réserver 🔗</div>
+          <div class="post-hashtags">#bilanimage #conseilimage #perigord #dordogne #style #colorimetrie #imaginetvous</div>
+          <div class="post-time">Il y a 2 semaines</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ===== STORIES ===== -->
+  <div class="section" id="stories">
+    <div class="stories-grid">
+
+      <!-- STORY 1 : Question engageante -->
+      <div class="story-card s1">
+        <div>
+          <div class="story-progress">
+            <div class="story-bar done"></div>
+            <div class="story-bar done"></div>
+            <div class="story-bar"></div>
+            <div class="story-bar"></div>
+          </div>
+          <div class="story-top-bar">
+            <div class="story-avatar dark">I</div>
+            <div class="story-name dark">imagine_et_vous</div>
+            <div class="story-time-label dark">maintenant</div>
+          </div>
+        </div>
+        <div class="story-body">
+          <div class="story-tag dark">Question du jour</div>
+          <div class="story-question light">Est-ce que vous vous habillez pour vous ou pour les autres ?</div>
+          <div class="story-poll">
+            <div class="poll-option a" style="background:rgba(92,61,30,0.12);color:var(--marron);border-color:var(--caramel);">Pour moi avant tout ✨</div>
+            <div class="poll-option b" style="background:rgba(92,61,30,0.05);color:var(--bois);border-color:var(--sable);">Pour les autres surtout</div>
+          </div>
+        </div>
+        <div class="story-bottom">
+          <input class="story-reply dark-border" placeholder="Envoyer un message..." style="background:transparent;border-radius:20px;outline:none;cursor:text;">
+          <span class="story-send">✈</span>
+        </div>
+      </div>
+
+      <!-- STORY 2 : Stat sombre -->
+      <div class="story-card s2">
+        <div>
+          <div class="story-progress">
+            <div class="story-bar done"></div>
+            <div class="story-bar"></div>
+            <div class="story-bar"></div>
+          </div>
+          <div class="story-top-bar">
+            <div class="story-avatar">I</div>
+            <div class="story-name">imagine_et_vous</div>
+            <div class="story-time-label">2 h</div>
+          </div>
+        </div>
+        <div class="story-body" style="text-align:center;">
+          <div style="font-size:10px;letter-spacing:3px;color:rgba(255,255,255,0.5);text-transform:uppercase;margin-bottom:20px;">Le saviez-vous ?</div>
+          <div class="story-big-stat">67%</div>
+          <div style="font-family:'Cormorant Garamond',serif;font-size:18px;font-style:italic;color:var(--caramel);margin-bottom:12px;line-height:1.4;">des femmes françaises se sentent complexées par leur corps</div>
+          <div style="width:30px;height:1px;background:rgba(255,255,255,0.2);margin:0 auto 12px;"></div>
+          <div style="font-size:10px;color:rgba(255,255,255,0.5);letter-spacing:1px;">C'est pour elles qu'Imagine & Vous existe.</div>
+          <div class="story-cta white" style="margin-top:20px;">Prendre rendez-vous</div>
+        </div>
+        <div class="story-bottom">
+          <input class="story-reply" placeholder="Envoyer un message..." style="background:transparent;border-radius:20px;outline:none;cursor:text;">
+          <span class="story-send" style="color:rgba(255,255,255,0.7);">✈</span>
+        </div>
+      </div>
+
+      <!-- STORY 3 : Conseil rapide -->
+      <div class="story-card s3">
+        <div>
+          <div class="story-progress">
+            <div class="story-bar done"></div>
+            <div class="story-bar done"></div>
+            <div class="story-bar done"></div>
+            <div class="story-bar"></div>
+            <div class="story-bar"></div>
+          </div>
+          <div class="story-top-bar">
+            <div class="story-avatar" style="border-color:rgba(92,61,30,0.3);background:rgba(92,61,30,0.1);">I</div>
+            <div class="story-name dark">imagine_et_vous</div>
+            <div class="story-time-label dark">5 h</div>
+          </div>
+        </div>
+        <div class="story-body">
+          <div class="story-tag dark">Astuce express</div>
+          <div class="story-question" style="color:var(--marron);font-size:22px;">Le truc qui change tout au dressing</div>
+          <div class="story-sub muted">Avant d'acheter un vêtement, posez-vous une seule question :<br><br><em style="font-family:'Cormorant Garamond',serif;font-size:16px;color:var(--marron);">"Est-ce que je me sens vraiment moi dedans ?"</em><br><br>Si la réponse hésite, c'est non.</div>
+        </div>
+        <div class="story-bottom">
+          <input class="story-reply dark-border" placeholder="Envoyer un message..." style="background:transparent;border-radius:20px;outline:none;cursor:text;">
+          <span class="story-send" style="color:var(--bois);">✈</span>
+        </div>
+      </div>
+
+      <!-- STORY 4 : Présentation offre -->
+      <div class="story-card s4">
+        <div>
+          <div class="story-progress">
+            <div class="story-bar done"></div>
+            <div class="story-bar"></div>
+          </div>
+          <div class="story-top-bar">
+            <div class="story-avatar dark">I</div>
+            <div class="story-name dark">imagine_et_vous</div>
+            <div class="story-time-label dark">hier</div>
+          </div>
+        </div>
+        <div class="story-body">
+          <div style="font-size:10px;letter-spacing:2px;color:var(--caramel);text-transform:uppercase;margin-bottom:16px;">L'Éveil · 150€</div>
+          <div class="story-question light" style="font-size:24px;">Votre bilan image en 2h, à domicile</div>
+          <div style="margin-top:14px;display:flex;flex-direction:column;gap:8px;">
+            <div style="display:flex;align-items:center;gap:8px;font-size:11px;color:var(--bois);">
+              <div style="width:5px;height:5px;border-radius:50%;background:var(--caramel);flex-shrink:0;"></div>Colorimétrie personnalisée
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;font-size:11px;color:var(--bois);">
+              <div style="width:5px;height:5px;border-radius:50%;background:var(--caramel);flex-shrink:0;"></div>Morphologie & style
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;font-size:11px;color:var(--bois);">
+              <div style="width:5px;height:5px;border-radius:50%;background:var(--caramel);flex-shrink:0;"></div>Guide personnel à emporter
+            </div>
+          </div>
+          <div class="story-cta dark" style="margin-top:20px;">Réserver · lien en bio</div>
+        </div>
+        <div class="story-bottom">
+          <input class="story-reply dark-border" placeholder="Envoyer un message..." style="background:transparent;border-radius:20px;outline:none;cursor:text;">
+          <span class="story-send" style="color:var(--bois);">✈</span>
+        </div>
+      </div>
+
+      <!-- STORY 5 : Citation sombre -->
+      <div class="story-card s5">
+        <div>
+          <div class="story-progress">
+            <div class="story-bar done"></div>
+            <div class="story-bar done"></div>
+            <div class="story-bar done"></div>
+          </div>
+          <div class="story-top-bar">
+            <div class="story-avatar">I</div>
+            <div class="story-name">imagine_et_vous</div>
+            <div class="story-time-label">3 j</div>
+          </div>
+        </div>
+        <div class="story-body" style="text-align:center;">
+          <div style="font-size:52px;font-family:'Cormorant Garamond',serif;color:var(--caramel);line-height:0.8;margin-bottom:20px;">"</div>
+          <div style="font-family:'Cormorant Garamond',serif;font-size:20px;font-style:italic;color:var(--blanc);line-height:1.5;margin-bottom:20px;">Se retrouver,<br>pas se transformer.<br>C'est la promesse<br>d'Imagine & Vous.</div>
+          <div style="width:30px;height:1px;background:var(--caramel);margin:0 auto 12px;"></div>
+          <div style="font-size:9px;letter-spacing:3px;color:var(--caramel);text-transform:uppercase;">Louane Gavard</div>
+        </div>
+        <div class="story-bottom">
+          <input class="story-reply" placeholder="Envoyer un message..." style="background:transparent;border-radius:20px;outline:none;cursor:text;">
+          <span class="story-send" style="color:rgba(255,255,255,0.6);">✈</span>
+        </div>
+      </div>
+
+      <!-- STORY 6 : Partenariat -->
+      <div class="story-card s6">
+        <div>
+          <div class="story-progress">
+            <div class="story-bar done" style="background:rgba(255,255,255,0.8);"></div>
+            <div class="story-bar" style="background:rgba(255,255,255,0.3);"></div>
+            <div class="story-bar" style="background:rgba(255,255,255,0.3);"></div>
+          </div>
+          <div class="story-top-bar">
+            <div class="story-avatar" style="background:rgba(255,255,255,0.3);">I</div>
+            <div class="story-name" style="color:var(--marron);">imagine_et_vous</div>
+            <div class="story-time-label" style="color:rgba(92,61,30,0.6);">1 sem.</div>
+          </div>
+        </div>
+        <div class="story-body" style="text-align:center;">
+          <div class="story-big-stat dark-text">50+</div>
+          <div style="font-family:'Cormorant Garamond',serif;font-size:18px;color:var(--marron);margin-bottom:12px;line-height:1.4;">partenaires beauté<br>dans notre bassin</div>
+          <div style="font-size:10px;color:rgba(92,61,30,0.6);line-height:1.6;margin-bottom:16px;">Coiffeurs · Instituts · Esthéticiennes<br>Votre prochaine recommandation<br>vient peut-être de votre salon ✨</div>
+          <div class="story-cta dark" style="background:rgba(255,255,255,0.3);">Nous rejoindre</div>
+        </div>
+        <div class="story-bottom">
+          <input class="story-reply" placeholder="Envoyer un message..." style="background:rgba(255,255,255,0.3);border-color:rgba(255,255,255,0.5);border-radius:20px;outline:none;cursor:text;color:var(--marron);">
+          <span class="story-send" style="color:var(--marron);">✈</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ===== CAPTIONS ===== -->
+  <div class="section" id="captions">
+
+    <div class="section-label">Légendes prêtes à copier-coller</div>
+
+    <div class="caption-box">
+      <h4>Post citation — "Vous arrivez avec vos doutes"</h4>
+      <div class="caption-text">Parce que vous avez déjà tout en vous. 🌿
+
+Mon rôle en tant que conseillère en image, c'est pas de vous changer. C'est de vous aider à vous voir — vraiment.
+
+Vous arrivez avec vos doutes, vos tiroirs pleins de vêtements qui ne vous ressemblent plus, cette impression floue de ne plus savoir qui vous êtes dans votre reflet.
+
+Vous repartez avec des clés. Votre palette de couleurs. Votre style à vous. Et surtout — la permission d'exister pleinement.
+
+C'est ça, Imagine & Vous. ✨
+
+Lien en bio pour réserver votre bilan image 👆
+
+<span class="hashtag">#imaginetvous #conseilimage #confianceensoi #bienêtre #selflove #dordogne #perigord #femmes #reconversion #stylepersonnel #colorimetrie #authentique</span></div>
+    </div>
+
+    <div class="caption-box">
+      <h4>Post statistique — "67% des femmes"</h4>
+      <div class="caption-text">67%. Ce chiffre me touche profondément. 💛
+
+2 femmes sur 3 se sentent complexées par leur corps. Et ce chiffre monte à 82% chez les femmes de 35 à 44 ans.
+
+Ce n'est pas un problème de garde-robe. C'est un problème de regard — le regard qu'on pose sur soi-même.
+
+C'est pour ces femmes qu'Imagine & Vous existe. Pour créer un espace safe, sans jugement, où l'on se retrouve. Pas où l'on se transforme.
+
+Si vous vous reconnaissez dans ces chiffres — sachez que vous n'êtes pas seule. Et que ça peut changer. Doucement, bienveillamment, concrètement.
+
+Lien en bio 🔗
+
+<span class="hashtag">#imagedesoi #confianceensoi #bodypositive #femmes #bienavecsoi #imaginetvous #conseilimage #dordogne</span></div>
+    </div>
+
+    <div class="caption-box">
+      <h4>Post offre — "L'Éveil · 150€"</h4>
+      <div class="caption-text">Votre bilan image en 2h, à domicile. 🏡
+
+C'est quoi exactement ?
+
+→ On prend le temps de se poser. On parle de vous, de votre vie, de vos envies vraies.
+→ J'analyse vos couleurs — celles qui font rayonner votre teint naturellement.
+→ On étudie votre morphologie pour habiller ce que vous êtes, pas ce que la mode dit.
+→ Vous repartez avec votre guide personnalisé, votre palette de couleurs et des idées concrètes pour votre prochain shopping.
+
+Le tout à votre domicile, en Dordogne et environs. 150€.
+
+C'est votre moment. Rien que le vôtre.
+
+Réservation : lien en bio 👆
+
+<span class="hashtag">#bilanimage #conseilimage #colorimetrie #morphologie #dordogne #perigord #imaginetvous #domicile #femmesde35ans #reconversion #postpartum #confianceensoi</span></div>
+    </div>
+
+    <div class="caption-box">
+      <h4>Story — Réponse type à "C'est trop cher pour moi"</h4>
+      <div class="caption-text">Je vous entends. 🤍
+
+Mais saviez-vous qu'un bilan image à 150€... c'est le prix de 2-3 vêtements achetés en coup de tête et jamais portés ?
+
+La différence : ces vêtements restent dans votre placard. Le bilan image, lui, reste dans votre vie.
+
+Vous apprenez enfin pourquoi certains vêtements "ne vous vont pas" — et ça, ça change tout vos futurs achats.
+
+Investir une fois pour mieux choisir toujours. 💛
+
+Des questions ? Glissez-moi un message 👇</div>
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+function showSection(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+}
+</script>
+</body>
+</html>
